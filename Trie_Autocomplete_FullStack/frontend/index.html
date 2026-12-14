@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trie Autocomplete System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">T</div>
+    <div>
+      <div class="brand-title">Trie Autocomplete</div>
+      <div class="brand-subtitle">Data Structures &amp; Algorithms Project</div>
+    </div>
+    <span class="status-pill"><span class="status-dot"></span> Backend connected</span>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">PYTHON + HTML + CSS + JAVASCRIPT</p>
+      <h1>Find the right word, <span>as you type.</span></h1>
+      <p class="intro">Explore a Trie-powered autocomplete engine. Type a prefix, search a complete word, or add a new word to the dictionary.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="search-panel">
+        <label for="searchInput">Enter a word or prefix</label>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="text" placeholder="Try typing comp..." autocomplete="off">
+          <button id="clearBtn" class="clear-btn" aria-label="Clear search">×</button>
+        </div>
+        <div class="button-row">
+          <button id="suggestBtn" class="primary-btn">Show suggestions</button>
+          <button id="exactBtn" class="secondary-btn">Exact search</button>
+          <button id="prefixBtn" class="secondary-btn">Prefix search</button>
+        </div>
+        <div class="results-heading">
+          <span>Autocomplete suggestions</span>
+          <span id="resultCount" class="count">0 results</span>
+        </div>
+        <div id="suggestions" class="suggestions">
+          <div class="empty-state">
+            <div class="empty-icon">⌨</div>
+            <strong>Start typing to explore</strong>
+            <span>Suggestions will appear here automatically.</span>
+          </div>
+        </div>
+        <p id="message" class="message" aria-live="polite">Ready. Try the prefix <b>comp</b>.</p>
+      </div>
+
+      <aside class="side-panel">
+        <div class="stat-card">
+          <span class="stat-label">WORDS IN TRIE</span>
+          <strong id="wordCount">—</strong>
+          <span class="stat-note">Unique words stored</span>
+        </div>
+        <div class="add-card">
+          <div class="card-icon">＋</div>
+          <h2>Add a new word</h2>
+          <p>Insert a word into the Trie. Duplicate entries are ignored.</p>
+          <label for="newWord">New word</label>
+          <input id="newWord" type="text" placeholder="Enter a word">
+          <button id="insertBtn" class="primary-btn full-width">Insert into Trie</button>
+        </div>
+        <div class="info-card">
+          <h3>How it works</h3>
+          <p>Each character is stored as a node. Words with common prefixes share the same path.</p>
+          <div class="complexity"><span>Insert / Search</span><b>O(L)</b></div>
+          <div class="complexity"><span>Autocomplete</span><b>O(L + V)</b></div>
+          <small>L = input length · V = visited Trie nodes</small>
+        </div>
+      </aside>
+    </section>
+
+    <footer>Built for the Data Structures and Algorithms assignment · Trie-based prefix search</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
